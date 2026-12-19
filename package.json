@@ -1,0 +1,41 @@
+{
+  "name": "kunalshield-desktop",
+  "version": "1.0.0",
+  "description": "KunalShield Desktop & Mobile-Ready Packaging",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build:all": "npm --prefix backend run build && npm --prefix frontend run build",
+    "desktop:dev": "electron .",
+    "desktop:build": "npm run build:all && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.kunalshield.security",
+    "productName": "KunalShield",
+    "asar": false,
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "files": [
+      "electron/**/*",
+      "backend/dist/**/*",
+      "backend/data/models/**/*",
+      "frontend/dist/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/node_modules",
+        "to": "app/backend/node_modules"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}
